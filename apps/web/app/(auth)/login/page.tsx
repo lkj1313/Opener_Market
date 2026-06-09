@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/shared/ui";
-import { LoginForm } from "@/features/auth";
+import { LoginForm } from "@/features/login";
 
 export default function LoginPage() {
   return (

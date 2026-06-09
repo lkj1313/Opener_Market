@@ -21,6 +21,7 @@ __exportStar(require("./types/category/category-request.type.js"), exports);
 __exportStar(require("./types/pagination/pagination.type.js"), exports);
 __exportStar(require("./types/pagination/pagination.util.js"), exports);
 __exportStar(require("./types/product/product-request.type.js"), exports);
+__exportStar(require("./types/product/product-response.type.js"), exports);
 __exportStar(require("./types/seller-application/seller-application-request.type.js"), exports);
 __exportStar(require("./types/shop-discount/shop-discount-request.type.js"), exports);
 __exportStar(require("./types/user/user-request.type.js"), exports);
