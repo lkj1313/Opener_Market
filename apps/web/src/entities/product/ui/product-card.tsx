@@ -13,8 +13,13 @@ export function ProductCard({ product }: ProductCardProps) {
   return (
     <Link href={`/products/${product.id}`} className="block group">
       <Card className="overflow-hidden border-0 shadow-none hover:shadow-md transition-shadow p-3">
-        <div className="aspect-square bg-muted rounded-lg flex items-center justify-center mb-3">
-          <span className="text-muted-foreground text-body-2">이미지</span>
+        <div className="aspect-square bg-muted rounded-lg overflow-hidden mb-3">
+          <img
+            src={product.images[0]?.url}
+            alt={product.name}
+            className="w-full h-full object-cover"
+            loading="lazy"
+          />
         </div>
 
         <CardContent className="p-0 space-y-1">

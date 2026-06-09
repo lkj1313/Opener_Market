@@ -125,6 +125,7 @@ export class ProductService {
         include: {
           seller: { select: { id: true, shopName: true } },
           discounts: true,
+          images: { orderBy: { order: 'asc' } },
         },
       }),
       this.prisma.product.count({ where }),
@@ -187,7 +188,7 @@ export class ProductService {
         orderBy: { createdAt: 'desc' },
         skip,
         take: limit,
-        include: { discounts: true },
+        include: { discounts: true, images: true },
       }),
       this.prisma.product.count({ where }),
     ]);
@@ -203,6 +204,7 @@ export class ProductService {
         seller: { select: { id: true, shopName: true } },
         category: { select: { id: true, name: true, slug: true } },
         discounts: true,
+        images: { orderBy: { order: 'asc' } },
       },
     });
 
