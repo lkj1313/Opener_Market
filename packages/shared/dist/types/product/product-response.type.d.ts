@@ -13,6 +13,13 @@ export interface ProductDiscount {
     createdAt: string;
     updatedAt: string;
 }
+export interface ProductImage {
+    id: string;
+    productId: string;
+    url: string;
+    order: number;
+    createdAt: string;
+}
 export interface Product {
     id: string;
     name: string;
@@ -27,6 +34,7 @@ export interface Product {
     sellerId: string;
     seller: SellerSummary;
     discounts: ProductDiscount[];
+    images: ProductImage[];
     discountedPrice: number;
     createdAt: string;
     updatedAt: string;

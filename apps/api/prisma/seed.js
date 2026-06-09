@@ -122,6 +122,12 @@ async function main() {
   const catLaptop = await prisma.category.create({
     data: { name: '노트북', slug: 'laptop', parentId: catElectronics.id },
   });
+  const catTablet = await prisma.category.create({
+    data: { name: '태블릿', slug: 'tablet', parentId: catElectronics.id },
+  });
+  const catWearable = await prisma.category.create({
+    data: { name: '웨어러블', slug: 'wearable', parentId: catElectronics.id },
+  });
 
   console.log('✅ Categories created');
 
@@ -282,6 +288,61 @@ async function main() {
       }),
     ),
   );
+
+  // ─── Product Images ───
+  const imagePool = {
+    [catPhone.id]: [
+      'https://images.unsplash.com/photo-1610945265078-3858a0828671?w=400&q=80',
+      'https://images.unsplash.com/photo-1696446701796-da61225697cc?w=400&q=80',
+      'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400&q=80',
+    ],
+    [catLaptop.id]: [
+      'https://images.unsplash.com/photo-1517336714731-489689fd1ca4?w=400&q=80',
+      'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=400&q=80',
+    ],
+    [catTablet.id]: [
+      'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400&q=80',
+      'https://images.unsplash.com/photo-1561154464-82e9adf32764?w=400&q=80',
+    ],
+    [catWearable.id]: [
+      'https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=400&q=80',
+      'https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?w=400&q=80',
+    ],
+    [catFashion.id]: [
+      'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&q=80',
+      'https://images.unsplash.com/photo-1542272617-08f086302542?w=400&q=80',
+      'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400&q=80',
+    ],
+    [catFood.id]: [
+      'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&q=80',
+      'https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=400&q=80',
+      'https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=400&q=80',
+    ],
+    [catBeauty.id]: [
+      'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=400&q=80',
+      'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&q=80',
+      'https://images.unsplash.com/photo-1570194065650-d99fb4b38b15?w=400&q=80',
+    ],
+    [catSports.id]: [
+      'https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=400&q=80',
+      'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400&q=80',
+      'https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=400&q=80',
+    ],
+  };
+
+  const categoryCounters = {};
+  const imagesToCreate = createdProducts.map((p) => {
+    const pool = imagePool[p.categoryId] || ['https://via.placeholder.com/400'];
+    const count = categoryCounters[p.categoryId] || 0;
+    categoryCounters[p.categoryId] = count + 1;
+    return {
+      productId: p.id,
+      url: pool[count % pool.length],
+      order: 0,
+    };
+  });
+
+  await prisma.productImage.createMany({ data: imagesToCreate });
 
   console.log('✅ Products created');
 
