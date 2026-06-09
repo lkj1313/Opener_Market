@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/shared/ui";
-import { SignupForm } from "@/features/auth";
+import { SignupForm } from "@/features/signup";
 
 export default function SignupPage() {
   return (
